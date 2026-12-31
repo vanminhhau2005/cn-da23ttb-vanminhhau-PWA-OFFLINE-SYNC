@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Quy trình hoạt động của hệ thống quản lý công việc PWA</title>
+  <desc id="desc">Sơ đồ quy trình: người dùng thao tác, lưu dữ liệu offline, kiểm tra mạng, đồng bộ lên backend và database.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafe"/>
+      <stop offset="100%" stop-color="#edf4ff"/>
+    </linearGradient>
+    <linearGradient id="header" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0%" stop-color="#5145cd"/>
+      <stop offset="100%" stop-color="#6b6ae8"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#1d274e" flood-opacity="0.12"/>
+    </filter>
+    <marker id="arrow" markerWidth="14" markerHeight="14" refX="10" refY="7" orient="auto">
+      <path d="M0,0 L14,7 L0,14 z" fill="#4a5a8a"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="14" markerHeight="14" refX="10" refY="7" orient="auto">
+      <path d="M0,0 L14,7 L0,14 z" fill="#1e9f6e"/>
+    </marker>
+    <style>
+      text { font-family: 'Segoe UI', Arial, sans-serif; }
+      .title { font-size: 32px; font-weight: 700; fill: white; }
+      .subtitle { font-size: 18px; fill: #ebedff; }
+      .box-title { font-size: 18px; font-weight: 700; fill: #26314d; }
+      .box-text { font-size: 15px; fill: #4d5879; }
+      .step { fill: #ffffff; stroke: #dfe7f8; stroke-width: 2; }
+      .step2 { fill: #eef7ff; stroke: #cfe2ff; stroke-width: 2; }
+      .step3 { fill: #edfff8; stroke: #caf3de; stroke-width: 2; }
+      .flow { fill: none; stroke: #4a5a8a; stroke-width: 4; marker-end: url(#arrow); }
+      .flow-green { fill: none; stroke: #1e9f6e; stroke-width: 4; marker-end: url(#arrowGreen); stroke-dasharray: 8 8; }
+      .tag { fill: #f4f1ff; stroke: #d8d3ff; stroke-width: 1.5; }
+      .tag-text { font-size: 13px; font-weight: 700; fill: #5145cd; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1600" height="118" fill="url(#header)"/>
+  <text x="56" y="55" class="title">QUY TRÌNH HOẠT ĐỘNG CỦA HỆ THỐNG</text>
+  <text x="56" y="88" class="subtitle">Offline-first · lưu dữ liệu cục bộ · đồng bộ dữ liệu khi có mạng</text>
+
+  <g filter="url(#shadow)">
+    <rect x="70" y="180" width="220" height="120" rx="18" class="step2"/>
+    <text x="90" y="220" class="box-title">1. Người dùng</text>
+    <text x="90" y="248" class="box-text">Mở ứng dụng</text>
+    <text x="90" y="270" class="box-text">Thêm/sửa/xóa công việc</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="370" y="180" width="240" height="120" rx="18" class="step2"/>
+    <text x="392" y="220" class="box-title">2. Frontend PWA</text>
+    <text x="392" y="248" class="box-text">Xử lý tương tác</text>
+    <text x="392" y="270" class="box-text">Hiển thị UI trên browser</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="690" y="180" width="260" height="120" rx="18" class="step3"/>
+    <text x="712" y="220" class="box-title">3. Lưu trữ cục bộ</text>
+    <text x="712" y="248" class="box-text">IndexedDB</text>
+    <text x="712" y="270" class="box-text">LocalStorage · syncQueue</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="1030" y="180" width="240" height="120" rx="18" class="step"/>
+    <text x="1052" y="220" class="box-title">4. Kiểm tra mạng</text>
+    <text x="1052" y="248" class="box-text">Có kết nối?</text>
+    <text x="1052" y="270" class="box-text">Online / offline</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="70" y="430" width="310" height="160" rx="18" class="step"/>
+    <text x="90" y="468" class="box-title">Nếu offline</text>
+    <text x="90" y="496" class="box-text">• Nhấn thao tác vẫn được lưu</text>
+    <text x="90" y="522" class="box-text">• Dữ liệu nằm trong IndexedDB</text>
+    <text x="90" y="548" class="box-text">• Gửi vào hàng đợi đồng bộ</text>
+    <text x="90" y="574" class="box-text">• Tiếp tục làm việc mà không gián đoạn</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="420" y="430" width="310" height="160" rx="18" class="step"/>
+    <text x="440" y="468" class="box-title">Khi có mạng</text>
+    <text x="440" y="496" class="box-text">• Lấy dữ liệu từ syncQueue</text>
+    <text x="440" y="522" class="box-text">• Gửi lên API backend</text>
+    <text x="440" y="548" class="box-text">• Cập nhật trạng thái đồng bộ</text>
+    <text x="440" y="574" class="box-text">• Xóa bản ghi đã xử lý</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="780" y="430" width="310" height="160" rx="18" class="step2"/>
+    <text x="800" y="468" class="box-title">Backend API</text>
+    <text x="800" y="496" class="box-text">Express + routes</text>
+    <text x="800" y="522" class="box-text">/api/auth</text>
+    <text x="800" y="548" class="box-text">/api/tasks</text>
+    <text x="800" y="574" class="box-text">Xác thực và xử lý dữ liệu</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="1140" y="430" width="300" height="160" rx="18" class="step3"/>
+    <text x="1160" y="468" class="box-title">Cơ sở dữ liệu</text>
+    <text x="1160" y="496" class="box-text">MariaDB / MySQL</text>
+    <text x="1160" y="522" class="box-text">nguoi_dung</text>
+    <text x="1160" y="548" class="box-text">cong_viec_dong_bo</text>
+    <text x="1160" y="574" class="box-text">cong_viec_da_xoa</text>
+  </g>
+
+  <path d="M290 240 H370" class="flow"/>
+  <path d="M610 240 H690" class="flow"/>
+  <path d="M950 240 H1030" class="flow"/>
+  <path d="M1270 240 L1270 360 L1350 360 L1350 470" class="flow"/>
+
+  <path d="M240 300 L240 360 L520 360 L520 430" class="flow-green"/>
+  <path d="M520 590 L520 650 L930 650 L930 590" class="flow-green"/>
+  <path d="M730 510 H780" class="flow"/>
+  <path d="M1090 510 H1140" class="flow"/>
+
+  <rect x="570" y="674" width="470" height="90" rx="18" class="tag"/>
+  <text x="592" y="710" class="tag-text">Quy trình: thao tác người dùng → lưu local → kiểm tra mạng → đồng bộ → cập nhật server</text>
+  <text x="592" y="736" class="tag-text">Mục tiêu: hoạt động ổn định trong cả môi trường online và offline</text>
+</svg>

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1120" viewBox="0 0 1600 1120" role="img" aria-labelledby="title description">
+  <title id="title">Cấu trúc thư mục frontend</title>
+  <desc id="description">Cây thư mục frontend PWA của ứng dụng quản lý công việc và chức năng từng tệp.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6f8fc"/>
+      <stop offset="1" stop-color="#eaf0f8"/>
+    </linearGradient>
+    <linearGradient id="header" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#173b69"/>
+      <stop offset="1" stop-color="#176f78"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="5" stdDeviation="9" flood-color="#19304b" flood-opacity=".12"/>
+    </filter>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; }
+      .title { fill: #fff; font-size: 32px; font-weight: 700; }
+      .subtitle { fill: #d7e8f4; font-size: 17px; }
+      .section { fill: #25334b; font-size: 16px; font-weight: 700; letter-spacing: 1.2px; }
+      .root { fill: #182b44; font-size: 19px; font-weight: 700; }
+      .folder { fill: #2571a8; font-size: 16px; font-weight: 600; }
+      .file { fill: #29364a; font-size: 15px; }
+      .description { fill: #43516a; font-size: 15px; }
+      .tree-line { fill: none; stroke: #b7c5d5; stroke-width: 2; }
+      .row-line { stroke: #edf1f6; stroke-width: 1; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1120" fill="url(#background)"/>
+  <rect width="1600" height="126" fill="url(#header)"/>
+  <text x="58" y="58" class="title">CẤU TRÚC THƯ MỤC FRONTEND</text>
+  <text x="60" y="91" class="subtitle">Ứng dụng quản lý công việc · HTML · CSS · JavaScript · PWA</text>
+
+  <g filter="url(#shadow)">
+    <rect x="48" y="148" width="1504" height="960" rx="18" fill="#fff"/>
+  </g>
+  <text x="82" y="190" class="section">CÂY THƯ MỤC</text>
+  <text x="770" y="190" class="section">CHỨC NĂNG</text>
+  <line x1="80" y1="208" x2="1520" y2="208" class="row-line"/>
+  <line x1="730" y1="172" x2="730" y2="1100" class="row-line"/>
+
+  <path class="tree-line" d="M104 237 V1019 M104 271 H132 M104 339 H132 M104 475 H132 M104 611 H132 M104 645 H132 M104 747 H132 M104 781 H132 M104 815 H132 M104 849 H132 M104 883 H132 M104 917 H132 M104 951 H132 M104 985 H132 M104 1019 H132 M132 339 V373 M132 475 V543 M132 645 V713 M132 1019 V1053"/>
+  <path class="tree-line" d="M132 271 H158 M132 339 H158 M132 373 H158 M132 475 H158 M132 509 H158 M132 543 H158 M132 645 H158 M132 679 H158 M132 713 H158 M132 1019 H158"/>
+
+  <g>
+    <text x="82" y="240" class="root">▾  frontend/</text>
+    <text x="132" y="274" class="file">add.html</text>
+    <text x="132" y="342" class="folder">▾  css/</text>
+    <text x="158" y="376" class="file">style.css</text>
+    <text x="132" y="478" class="folder">▾  images/</text>
+    <text x="158" y="512" class="file">app-icon-teal-192.png</text>
+    <text x="158" y="546" class="file">app-icon-teal-512.png</text>
+    <text x="158" y="580" class="file">icon.svg</text>
+    <text x="132" y="614" class="file">index.html</text>
+    <text x="132" y="648" class="folder">▾  js/</text>
+    <text x="158" y="682" class="file">core.js</text>
+    <text x="158" y="716" class="file">storage.js</text>
+    <text x="132" y="750" class="file">login.html</text>
+    <text x="132" y="784" class="file">manifest.json</text>
+    <text x="132" y="818" class="folder">node_modules/</text>
+    <text x="132" y="852" class="file">package-lock.json</text>
+    <text x="132" y="886" class="file">package.json</text>
+    <text x="132" y="920" class="file">service-worker.js</text>
+    <text x="132" y="954" class="file">sync.html</text>
+    <text x="132" y="988" class="file">tasks.html</text>
+    <text x="132" y="1022" class="folder">▾  vendor/</text>
+    <text x="158" y="1056" class="file">bootstrap.min.css</text>
+  </g>
+
+  <g class="description">
+    <text x="770" y="240">Giao diện phía người dùng của ứng dụng PWA</text>
+    <text x="770" y="274">Trang biểu mẫu thêm công việc</text>
+    <text x="770" y="342">Chứa các stylesheet của ứng dụng</text>
+    <text x="770" y="376">Định dạng bố cục, màu sắc và thành phần giao diện</text>
+    <text x="770" y="478">Biểu tượng và hình minh họa của ứng dụng</text>
+      <text x="770" y="512">Biểu tượng PWA kích thước 192 × 192</text>
+      <text x="770" y="546">Biểu tượng PWA kích thước 512 × 512</text>
+      <text x="770" y="580">Biểu tượng vector dùng làm favicon</text>
+      <text x="770" y="614">Trang tổng quan, lịch và công việc cần chú ý</text>
+      <text x="770" y="648">Mã JavaScript phía trình duyệt</text>
+      <text x="770" y="682">Xử lý giao diện, tài khoản, công việc và đồng bộ</text>
+      <text x="770" y="716">Lưu công việc và hàng đợi đồng bộ trong IndexedDB</text>
+      <text x="770" y="750">Trang đăng nhập và tạo tài khoản</text>
+      <text x="770" y="784">Tên, biểu tượng và cấu hình cài đặt PWA</text>
+      <text x="770" y="818">Các thư viện Node.js đã cài, gồm http-server</text>
+      <text x="770" y="852">Khóa phiên bản dependencies frontend</text>
+      <text x="770" y="886">Khai báo lệnh chạy máy chủ frontend</text>
+      <text x="770" y="920">Cache tài nguyên và hỗ trợ đồng bộ nền</text>
+      <text x="770" y="954">Trang theo dõi trạng thái đồng bộ</text>
+      <text x="770" y="988">Trang danh sách, lọc và chỉnh sửa công việc</text>
+      <text x="770" y="1022">Chứa thư viện giao diện bên thứ ba</text>
+      <text x="770" y="1056">CSS Bootstrap được đóng gói cùng dự án</text>
+
+  </g>
+</svg>
